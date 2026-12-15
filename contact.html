@@ -13,9 +13,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css">
  <link rel="canonical" href="https://hello-en.com/contact">
-    <!-- OGP / SNS・LINE共有時の見た目 -->
+
+  <!-- OGP / SNS・LINE共有時の見た目 -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hello-en.com/contact">
   <meta property="og:title" content="お問い合わせ｜えん">
@@ -90,7 +91,7 @@
        （下の _subject の行）。
        ========================================================= -->
   <section class="sec form-sec">
-    <form class="cform" action="https://formspree.io/f/xlgolgzr" method="POST">
+    <form class="cform" id="contact-form" action="https://formspree.io/f/xlgolgzr" method="POST">
 
       <div class="cform__row">
         <label class="cform__label" for="f-name">お名前 <span class="req">必須</span></label>
@@ -150,6 +151,16 @@
       </div>
 
     </form>
+
+    <!-- 送信結果メッセージ（JavaScriptで表示を切り替え）-->
+    <p class="cform__done" id="form-done" role="status" hidden
+       style="margin-top:1.4rem;font-weight:500;">
+      送信ありがとうございます。いただいた内容を確認のうえ、2〜3日以内に代表の呉屋よりご返信します。
+    </p>
+    <p class="cform__error" id="form-error" role="alert" hidden
+       style="margin-top:1.4rem;color:#c0392b;">
+      送信に失敗しました。お手数ですが、メール（kureyawork@gmail.com）でもご連絡いただけます。
+    </p>
   </section>
 
 
@@ -191,6 +202,49 @@
   </a>
 
   <script src="js/motion.js"></script>
+
+  <!-- 問い合わせフォームの送信（AJAX）＋GA4コンバージョン計測 -->
+  <script>
+  (function () {
+    var form = document.getElementById('contact-form');
+    if (!form) return;
+    var done = document.getElementById('form-done');
+    var error = document.getElementById('form-error');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (error) error.hidden = true;
+      var btn = form.querySelector('button[type="submit"]');
+      if (btn) btn.disabled = true;
+
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      })
+      .then(function (res) {
+        if (res.ok) {
+          // GA4：問い合わせ完了イベント
+          if (typeof gtag === 'function') {
+            gtag('event', 'generate_lead', { form_name: 'contact' });
+          }
+          form.hidden = true;
+          if (done) {
+            done.hidden = false;
+            done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        } else {
+          if (btn) btn.disabled = false;
+          if (error) error.hidden = false;
+        }
+      })
+      .catch(function () {
+        if (btn) btn.disabled = false;
+        if (error) error.hidden = false;
+      });
+    });
+  })();
+  </script>
 
 </body>
 </html>
