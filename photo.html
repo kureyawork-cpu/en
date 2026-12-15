@@ -6,8 +6,16 @@
   <title>大阪の民泊・宿泊施設の写真撮影｜えん</title>
   <meta name="description" content="大阪・吹田を拠点に、民泊・ゲストハウスなど宿泊施設の写真撮影を行っています。客室や設備、滞在の雰囲気まで、宿の魅力が伝わる写真を撮影します。">
   <link rel="canonical" href="https://hello-en.com/photo">
-  <!-- ▼ デザイン確認中は検索結果に出さない設定。料金・条件が確定して公開するときにこの1行を削除 -->
-  <meta name="robots" content="noindex">
+
+  <!-- OGP / SNS・LINE共有時の見た目 -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hello-en.com/photo">
+  <meta property="og:title" content="大阪の民泊・宿泊施設の写真撮影｜えん">
+  <meta property="og:description" content="大阪・吹田を拠点に、民泊・ゲストハウスなど宿泊施設の写真撮影を行っています。客室や設備、滞在の雰囲気まで、宿の魅力が伝わる写真を撮影します。">
+  <meta property="og:image" content="https://hello-en.com/img/ogp.jpg">
+  <meta property="og:site_name" content="えん">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
 
   <!-- ▼ タブ・ホーム画面に出るアイコン（ロゴの円） -->
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -28,6 +36,40 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-X1XC6MC2HV');
+  </script>
+
+  <!-- 構造化データ（FAQ＋サービス） -->
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "撮影当日の立ち会いは必要ですか？", "acceptedAnswer": { "@type": "Answer", "text": "立ち会いの要否や当日の入室方法は、施設の運営状況を伺ったうえで、ご相談時にご案内します。" } },
+        { "@type": "Question", "name": "雨天の場合はどうなりますか？", "acceptedAnswer": { "@type": "Answer", "text": "天候による日程の変更や、外観など屋外カットの扱いといった対応条件は、ご相談時にご案内します。" } },
+        { "@type": "Question", "name": "予約サイトやSNSにも使用できますか？", "acceptedAnswer": { "@type": "Answer", "text": "Webサイト・予約サイト・SNSでのご利用を想定したプランです。具体的な使用範囲や条件は、お見積もりの際にご案内します。" } }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "宿泊施設の写真撮影",
+      "name": "宿泊施設 写真撮影プラン",
+      "url": "https://hello-en.com/photo",
+      "provider": { "@type": "ProfessionalService", "name": "えん", "url": "https://hello-en.com/" },
+      "areaServed": { "@type": "Place", "name": "大阪・関西エリア" },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://hello-en.com/photo",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "priceCurrency": "JPY",
+          "minPrice": "29800",
+          "valueAddedTaxIncluded": true
+        }
+      }
+    }
+  ]
   </script>
 </head>
 
@@ -143,7 +185,7 @@
             <svg class="ph-ico ph-facts__ico" aria-hidden="true"><use href="#i-camera"/></svg>
             <div>
               <span class="ph-facts__k">写真撮影</span>
-              <span class="ph-facts__v">29,800<small>円〜</small></span><!-- ★仮設定：料金 -->
+              <span class="ph-facts__v">29,800<small>円〜（税込）</small></span>
             </div>
           </li>
           <li>
@@ -161,7 +203,7 @@
             </div>
           </li>
         </ul>
-        <p class="ph-facts__note">プラン内容は仮の設定です・交通費別途</p>
+        <p class="ph-facts__note">交通費別途</p>
       </div>
     </section>
 
@@ -300,16 +342,15 @@
       <div class="ph-wrap">
         <div class="ph-plan__card">
           <div class="ph-plan__main">
-            <p class="ph-flag">仮の設定</p>
             <h2 class="ph-plan__name" id="plan-title">宿泊施設<br>写真撮影プラン</h2>
-            <p class="ph-plan__price">29,800<small>円〜</small></p><!-- ★仮設定：料金 -->
-            <p class="ph-plan__note">参考価格・交通費別途</p>
+            <p class="ph-plan__price">29,800<small>円〜（税込）</small></p>
+            <p class="ph-plan__note">交通費別途</p>
           </div>
 
           <div class="ph-plan__body">
             <h3 class="ph-plan__sub">プランに含まれる内容</h3>
             <ul class="ph-check">
-              <li><svg class="ph-ico" aria-hidden="true"><use href="#i-check"/></svg>撮影 約2時間</li><!-- ★仮設定：時間 -->
+              <li><svg class="ph-ico" aria-hidden="true"><use href="#i-check"/></svg>撮影 2〜8時間</li>
               <li><svg class="ph-ico" aria-hidden="true"><use href="#i-check"/></svg>納品30カット〜</li><!-- ★仮設定：枚数 -->
               <li><svg class="ph-ico" aria-hidden="true"><use href="#i-check"/></svg>明るさ・色味補正</li>
               <li><svg class="ph-ico" aria-hidden="true"><use href="#i-check"/></svg>Web・予約サイト・SNSで利用</li>
@@ -320,7 +361,7 @@
             <a class="ph-btn" href="/contact">日程・見積もりを相談する<svg class="ph-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </div>
-        <p class="ph-small">※料金・撮影時間・納品枚数は検討中の仮の設定です。正式な内容は、お見積もりの際にご案内します。</p>
+        <p class="ph-small">※正式な内容は、お見積もりの際にご案内します。</p>
       </div>
     </section>
 
@@ -450,7 +491,7 @@
   </main>
 
 
-  <!-- フッター（サイト共通の .foot に、ページ一覧とデザイン案の注記を追加）-->
+  <!-- フッター（サイト共通の .foot に、ページ一覧を追加）-->
   <footer class="foot ph-foot">
     <span class="foot__brand">en</span>
     <nav class="ph-foot__nav" aria-label="サイト内のページ">
@@ -461,8 +502,6 @@
       <a href="/#works">Works</a>
       <a href="/contact">Contact</a>
     </nav>
-    <!-- ▼ デザイン確認中の注記。料金・写真が確定したら削除 -->
-    <p class="ph-foot__note">デザイン案｜写真・料金・条件はイメージです</p>
     <small>© en — web / marketing / movie</small>
   </footer>
 
