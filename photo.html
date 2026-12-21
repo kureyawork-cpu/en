@@ -208,6 +208,77 @@
     </section>
 
     <!-- =========================================================
+         2-1. 写真撮影実績（京粋庵 伏見桃山）
+         ・正式な商業撮影実績。施設ごとに <article class="ph-works__item"> を
+           増やせる再利用可能な構成です（下のコメント「★施設を追加」を参照）。
+         ・写真は img/works/<施設スラッグ>/ に WebP で保存
+           例）img/works/fushimi-momoyama/kyosuian-main.webp ほか
+         ・画像はクリックで拡大（ライトボックス。動きは </body> 直前の
+           「写真拡大（ライトボックス）」スクリプト）
+         ========================================================= -->
+    <section class="ph-sec ph-works" id="photo-works" aria-labelledby="photo-works-title">
+      <div class="ph-wrap">
+        <!-- ★施設を追加：この <article> をコピーして、写真と文言を差し替えます -->
+        <article class="ph-works__item">
+          <header class="ph-works__intro">
+            <p class="ph-works__eyebrow">撮影実績 <span aria-hidden="true">/</span> WORKS</p>
+            <h2 class="ph-works__name" id="photo-works-title">京粋庵 伏見桃山</h2>
+            <p class="ph-works__meta">京都・伏見桃山 <span aria-hidden="true">/</span> 2026.12</p>
+            <p class="ph-works__cat">宿泊施設撮影</p>
+            <p class="ph-works__desc">光と陰影を活かし、和の趣と滞在の心地よさを切り取りました。</p>
+          </header>
+
+          <figure class="ph-works__main">
+            <a class="ph-works__zoom" href="img/works/fushimi-momoyama/kyosuian-main.webp"
+               aria-label="京粋庵 伏見桃山の写真を拡大して見る">
+              <img src="img/works/fushimi-momoyama/kyosuian-main.webp" width="1600" height="898"
+                   loading="lazy" decoding="async"
+                   alt="円窓の向こうに照らされた竹林を望む、板の間と低いベッドの寝室">
+              <span class="ph-works__zoomico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>
+              </span>
+            </a>
+          </figure>
+
+          <!-- ギャラリー（PC3列・タブレット2列・スマホ1列／クリックで拡大）-->
+          <ul class="ph-works__grid" aria-label="京粋庵 伏見桃山の撮影写真">
+            <li><a class="ph-works__zoom" href="img/works/fushimi-momoyama/kyosuian-01.webp" aria-label="写真を拡大して見る">
+              <img src="img/works/fushimi-momoyama/kyosuian-01.webp" width="1400" height="786" loading="lazy" decoding="async"
+                   alt="障子の窓から青い光が差す和室。床の間に掛け軸、手前に低いベッド"></a></li>
+            <li><a class="ph-works__zoom" href="img/works/fushimi-momoyama/kyosuian-04.webp" aria-label="写真を拡大して見る">
+              <img src="img/works/fushimi-momoyama/kyosuian-04.webp" width="1400" height="786" loading="lazy" decoding="async"
+                   alt="障子の欄間窓のある部屋に置かれた、木の大きなダイニングテーブルと椅子"></a></li>
+            <li><a class="ph-works__zoom" href="img/works/fushimi-momoyama/kyosuian-03.webp" aria-label="写真を拡大して見る">
+              <img src="img/works/fushimi-momoyama/kyosuian-03.webp" width="1400" height="933" loading="lazy" decoding="async"
+                   alt="障子の窓から光が入る畳の和室。床に白い石を敷いた一角がある"></a></li>
+            <li><a class="ph-works__zoom" href="img/works/fushimi-momoyama/kyosuian-05.webp" aria-label="写真を拡大して見る">
+              <img src="img/works/fushimi-momoyama/kyosuian-05.webp" width="1400" height="933" loading="lazy" decoding="async"
+                   alt="木のテーブルに並ぶ青い小皿とぐい呑み。斜めの光が陰影をつくる"></a></li>
+            <li><a class="ph-works__zoom" href="img/works/fushimi-momoyama/kyosuian-02.webp" aria-label="写真を拡大して見る">
+              <img src="img/works/fushimi-momoyama/kyosuian-02.webp" width="1400" height="786" loading="lazy" decoding="async"
+                   alt="木の腰壁と障子窓を背に、クッションを並べたベッド。間接照明が壁をやわらかく照らす"></a></li>
+            <li><a class="ph-works__zoom" href="img/works/fushimi-momoyama/kyosuian-06.webp" aria-label="写真を拡大して見る">
+              <img src="img/works/fushimi-momoyama/kyosuian-06.webp" width="1400" height="786" loading="lazy" decoding="async"
+                   alt="青い光が差すモルタル調の浴室。棚にたたんだタオルと脱衣籠が置かれている"></a></li>
+            <li><a class="ph-works__zoom" href="img/works/fushimi-momoyama/kyosuian-08.webp" aria-label="写真を拡大して見る">
+              <img src="img/works/fushimi-momoyama/kyosuian-08.webp" width="1400" height="786" loading="lazy" decoding="async"
+                   alt="円窓にプロジェクターで竹林の映像を映した、落ち着いた色調の寝室の一角"></a></li>
+            <li><a class="ph-works__zoom" href="img/works/fushimi-momoyama/kyosuian-07.webp" aria-label="写真を拡大して見る">
+              <img src="img/works/fushimi-momoyama/kyosuian-07.webp" width="1400" height="933" loading="lazy" decoding="async"
+                   alt="墨色の壁を背に、白い玉砂利の上に置かれた流木のオブジェ"></a></li>
+            <li><a class="ph-works__zoom" href="img/works/fushimi-momoyama/kyosuian-09.webp" aria-label="写真を拡大して見る">
+              <img src="img/works/fushimi-momoyama/kyosuian-09.webp" width="1400" height="786" loading="lazy" decoding="async"
+                   alt="円窓にプロジェクターで竹林の映像を映した、夜の静かな和室の寝室"></a></li>
+          </ul>
+
+          <div class="ph-works__cta">
+            <a class="ph-btn ph-btn--ghost" href="/contact">宿泊施設の撮影を相談する<svg class="ph-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
          2-2. 宿泊施設の映像制作実績（JUU arts & stay）
          ・写真は映像「Where Time Stays」から切り出したカット
          ・img/photo-juu-main.jpg（4:5）/ photo-juu-1〜3.jpg（3:4）
@@ -515,6 +586,76 @@
   </a>
 
   <script src="js/motion.js"></script>
+
+  <!-- =========================================================
+       写真拡大（ライトボックス）
+       ・この photo.html 内だけで完結します（共通の js/script.js は変更なし）
+       ・対象は .ph-works__zoom（制作実績セクションの拡大リンク）
+       ・閉じる：×ボタン / 背景クリック / Esc　送り：←→ キー・左右ボタン
+       ========================================================= -->
+  <div class="ph-lb" id="ph-lb" role="dialog" aria-modal="true" aria-label="写真の拡大表示" hidden>
+    <button class="ph-lb__btn ph-lb__close" type="button" aria-label="閉じる">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <button class="ph-lb__btn ph-lb__prev" type="button" aria-label="前の写真">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <figure class="ph-lb__fig">
+      <img class="ph-lb__img" src="" alt="" decoding="async">
+    </figure>
+    <button class="ph-lb__btn ph-lb__next" type="button" aria-label="次の写真">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+
+  <script>
+  (function () {
+    var lb = document.getElementById('ph-lb');
+    if (!lb) return;
+    var links = Array.prototype.slice.call(document.querySelectorAll('.ph-works__zoom'));
+    if (!links.length) return;
+
+    var img    = lb.querySelector('.ph-lb__img');
+    var btnX    = lb.querySelector('.ph-lb__close');
+    var btnPrev = lb.querySelector('.ph-lb__prev');
+    var btnNext = lb.querySelector('.ph-lb__next');
+    var i = 0, lastFocus = null;
+
+    function show(n) {
+      i = (n + links.length) % links.length;
+      var a = links[i], im = a.querySelector('img');
+      img.src = a.getAttribute('href');
+      img.alt = im ? im.getAttribute('alt') || '' : '';
+    }
+    function open(n, trigger) {
+      lastFocus = trigger || document.activeElement;
+      show(n);
+      lb.hidden = false;
+      document.body.style.overflow = 'hidden';
+      btnX.focus();
+    }
+    function close() {
+      lb.hidden = true;
+      img.src = '';
+      document.body.style.overflow = '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    links.forEach(function (a, n) {
+      a.addEventListener('click', function (e) { e.preventDefault(); open(n, a); });
+    });
+    btnX.addEventListener('click', close);
+    btnPrev.addEventListener('click', function () { show(i - 1); });
+    btnNext.addEventListener('click', function () { show(i + 1); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+    document.addEventListener('keydown', function (e) {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft')  show(i - 1);
+      else if (e.key === 'ArrowRight') show(i + 1);
+    });
+  })();
+  </script>
 
 </body>
 </html>
