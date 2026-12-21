@@ -582,3 +582,117 @@
 @media (prefers-reduced-motion: reduce) {
   .page-photo .ph-nav__links { transition: none; }
 }
+
+
+/* =========================================================
+   17. 写真撮影実績（京粋庵 伏見桃山 ほか）
+   ・施設ごとに .ph-works__item を増やせます
+   ・色・書体・幅・罫線はすべて既存の変数を再利用
+   ========================================================= */
+.page-photo .ph-works__item { }
+
+/* メイン写真（横長・大きく。トリミングなし）*/
+.page-photo .ph-works__main { margin: 0; }
+.page-photo .ph-works__zoom {
+  display: block; position: relative; overflow: hidden;
+  background: #2b2a28; cursor: zoom-in;
+}
+.page-photo .ph-works__main .ph-works__zoom img { width: 100%; height: auto; display: block; }
+
+/* 拡大アイコン（ホバー／フォーカスで表示）*/
+.page-photo .ph-works__zoomico {
+  position: absolute; right: 14px; bottom: 14px;
+  width: 38px; height: 38px; display: grid; place-items: center;
+  border-radius: 50%; background: rgba(37,36,33,.55); color: #fff;
+  opacity: 0; transform: translateY(4px); transition: opacity .3s ease, transform .3s ease;
+}
+.page-photo .ph-works__zoomico svg { width: 18px; height: 18px; }
+.page-photo .ph-works__zoom:hover .ph-works__zoomico,
+.page-photo .ph-works__zoom:focus-visible .ph-works__zoomico { opacity: 1; transform: none; }
+
+/* 実績の見出し（ミニマル：施設名・地域／撮影年月・カテゴリー・短い紹介文）*/
+.page-photo .ph-works__intro {
+  max-width: 720px; margin: 0 0 clamp(30px, 4.5vw, 56px);
+}
+.page-photo .ph-works__eyebrow {
+  font-family: var(--lt), var(--ph-sans); font-size: 11.5px; letter-spacing: .24em;
+  text-transform: uppercase; color: var(--ph-muted);
+}
+.page-photo .ph-works__eyebrow span { margin: 0 .5em; opacity: .55; }
+.page-photo .ph-works__name {
+  margin-top: 16px; font-family: var(--ph-serif); font-weight: 500;
+  font-size: clamp(26px, 3vw, 40px); line-height: 1.4; letter-spacing: .04em;
+}
+.page-photo .ph-works__meta {
+  margin-top: 16px; font-family: var(--lt); font-size: 13px;
+  letter-spacing: .1em; color: var(--ph-muted);
+}
+.page-photo .ph-works__meta span { margin: 0 .5em; opacity: .6; }
+.page-photo .ph-works__cat {
+  margin-top: 7px; font-size: 13px; letter-spacing: .12em; color: var(--ph-muted);
+}
+.page-photo .ph-works__desc {
+  margin-top: clamp(20px, 2.4vw, 28px);
+  font-size: 15px; line-height: 2; letter-spacing: .04em; color: var(--ph-ink);
+}
+
+/* ギャラリー（整列グリッド：PC3列 → タブレット2列 → スマホ1列）*/
+.page-photo .ph-works__grid {
+  list-style: none; margin-top: clamp(14px, 1.6vw, 20px);
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: clamp(10px, 1.2vw, 16px);
+}
+.page-photo .ph-works__grid li { margin: 0; }
+.page-photo .ph-works__grid .ph-works__zoom { aspect-ratio: 3 / 2; }
+.page-photo .ph-works__grid .ph-works__zoom img {
+  width: 100%; height: 100%; display: block; object-fit: cover;
+}
+
+.page-photo .ph-works__cta { margin-top: clamp(28px, 3.4vw, 44px); }
+
+
+/* 写真拡大（ライトボックス）------------------------------- */
+.page-photo .ph-lb {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+  padding: clamp(16px, 4vw, 56px);
+  background: rgba(24, 23, 21, .88);
+  -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+}
+.page-photo .ph-lb[hidden] { display: none; }
+.page-photo .ph-lb__fig { margin: 0; max-width: 100%; max-height: 100%; }
+.page-photo .ph-lb__img {
+  display: block; width: auto; height: auto;
+  max-width: min(1200px, 100%); max-height: 86vh; object-fit: contain;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .45);
+}
+.page-photo .ph-lb__btn {
+  position: absolute; display: grid; place-items: center;
+  width: 46px; height: 46px; border: 0; border-radius: 50%;
+  background: rgba(255, 255, 255, .12); color: #fff; cursor: pointer;
+  transition: background .25s ease;
+}
+.page-photo .ph-lb__btn:hover { background: rgba(255, 255, 255, .24); }
+.page-photo .ph-lb__btn svg {
+  width: 22px; height: 22px; fill: none; stroke: currentColor;
+  stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+.page-photo .ph-lb__btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.page-photo .ph-lb__close { top: clamp(14px, 3vw, 28px); right: clamp(14px, 3vw, 28px); }
+.page-photo .ph-lb__prev { left: clamp(10px, 2vw, 24px); top: 50%; transform: translateY(-50%); }
+.page-photo .ph-lb__next { right: clamp(10px, 2vw, 24px); top: 50%; transform: translateY(-50%); }
+
+
+/* 実績セクションのレスポンシブ --------------------------- */
+@media (max-width: 860px) {
+  /* タブレット・スマホともに2列（9枚でも縦に長くなりすぎないよう） */
+  .page-photo .ph-works__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 720px) {
+  .page-photo .ph-lb__prev { left: 8px; }
+  .page-photo .ph-lb__next { right: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-photo .ph-works__zoomico { transition: none; }
+  .page-photo .ph-lb__btn { transition: none; }
+}
