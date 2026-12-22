@@ -14,6 +14,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+
+  <!-- 送信者情報セクション専用の小さなスタイル（このページ内だけ・静かな表記）-->
+  <style>
+    .sender-sec { max-width: 640px; }
+    .sender { font-size: .9rem; color: var(--muted); line-height: 2; }
+    .sender__name { color: var(--ink); margin: 0 0 .2rem; }
+    .sender__row  { margin: 0; }
+    .sender__mail { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+    .sender__mail:hover { opacity: .6; }
+    .sender__note { margin-top: 1.3rem; font-size: .82rem; line-height: 1.9; }
+  </style>
  <link rel="canonical" href="https://hello-en.com/contact">
 
   <!-- OGP / SNS・LINE共有時の見た目 -->
@@ -182,6 +193,21 @@
         <span class="alt__v">公式アカウントで相談する</span>
       </a>
       -->
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       送信者情報（特定電子メール法に基づく表示）
+       ========================================================= -->
+  <section class="sec sender-sec">
+    <h2 class="alt__head">送信者情報</h2>
+    <div class="sender">
+      <p class="sender__name">creative studio えん</p>
+      <p class="sender__row">呉屋 栄光（くれや ひでみつ）</p>
+      <p class="sender__row">住所：〒564-0027 大阪府吹田市朝日町5-31</p>
+      <p class="sender__row">お問い合わせ：<a class="sender__mail" href="mailto:info@hello-en.com">info@hello-en.com</a></p>
+      <p class="sender__note">当方からのご案内メールが不要な場合は、<a class="sender__mail" href="mailto:info@hello-en.com">info@hello-en.com</a> 宛に受信拒否の旨をご返信ください。以後のご連絡を控えます。</p>
     </div>
   </section>
 
