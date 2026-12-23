@@ -175,144 +175,6 @@
     </section>
 
 
-<!-- =========================================================
-     料金プラン（3プラン＋オプション）／ hello-en.com
-     ・この <section> ごと貼り付け／差し替えできます（CSSは内包）
-     ・既存の「料金・プラン」セクション（id="plan"）と置き換えてください
-     ========================================================= -->
-<section class="enfee" id="plan" aria-labelledby="enfee-title">
-  <style>
-  .enfee{
-    --ink:#252421; --muted:#6b675f; --bg:#f7f5f0; --card:#fbfaf7;
-    --line:#e3dccf; --accent:#c9653d; --btn:#b4552f; --panel:#efe9df;
-    --serif:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
-    --sans:"Zen Kaku Gothic New",system-ui,sans-serif;
-    --lt:"Jost",system-ui,sans-serif;
-    background:var(--bg); color:var(--ink);
-    font-family:var(--sans); line-height:1.85;
-    padding:clamp(56px,7vw,96px) clamp(20px,4vw,56px);
-  }
-  .enfee *{box-sizing:border-box;}
-  .enfee__wrap{width:min(100%,1100px); margin-inline:auto;}
-  .enfee__head{text-align:center; margin-bottom:clamp(32px,4vw,52px);}
-  .enfee__eyebrow{font-family:var(--lt); font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:var(--muted);}
-  .enfee__ttl{margin:14px 0 0; font-family:var(--serif); font-weight:500; font-size:clamp(26px,3vw,36px); letter-spacing:.06em; line-height:1.4;}
-  .enfee__lead{margin:14px 0 0; font-size:14px; color:var(--muted); letter-spacing:.04em;}
-
-  .enfee__grid{display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(14px,1.6vw,22px); align-items:stretch;}
-  .enfee__card{
-    display:flex; flex-direction:column;
-    background:var(--card); border:1px solid var(--line); border-radius:14px;
-    padding:clamp(24px,2.4vw,34px) clamp(22px,2vw,30px);
-  }
-  .enfee__card--feature{border-color:var(--accent);}
-  .enfee__tag{
-    align-self:flex-start; margin-bottom:14px; padding:3px 13px; border-radius:999px;
-    background:rgba(201,101,61,.1); color:var(--btn);
-    font-size:11px; letter-spacing:.14em; line-height:1.7;
-  }
-  .enfee__plan{margin:0; font-family:var(--lt); font-size:11.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted);}
-  .enfee__name{margin:6px 0 0; font-family:var(--serif); font-weight:500; font-size:clamp(19px,1.7vw,22px); letter-spacing:.06em;}
-  .enfee__price{margin:14px 0 0; padding-bottom:16px; border-bottom:1px solid var(--line);
-    font-family:var(--serif); font-weight:500; font-size:clamp(32px,3.4vw,42px); letter-spacing:.01em; line-height:1.2;}
-  .enfee__price small{font-size:.38em; color:var(--muted); letter-spacing:.06em; margin-left:.3em;}
-  .enfee__for{margin:16px 0 0; font-size:13px; color:var(--muted); line-height:1.9;}
-  .enfee__for b{display:block; color:var(--ink); font-weight:500; font-size:13px; letter-spacing:.08em; margin-bottom:3px;}
-  .enfee__spec{list-style:none; margin:18px 0 0; padding:0; display:grid; gap:11px; flex:1;}
-  .enfee__spec li{display:flex; gap:12px; font-size:13.5px; letter-spacing:.03em; line-height:1.7;}
-  .enfee__spec .k{flex:none; width:4.5em; color:var(--muted); font-size:12.5px;}
-  .enfee__spec .v{color:var(--ink);}
-  .enfee__btn{
-    display:inline-flex; align-items:center; justify-content:center;
-    margin-top:22px; min-height:48px; padding:12px 22px; border-radius:999px;
-    font-size:14px; font-weight:500; letter-spacing:.08em; text-decoration:none;
-    background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink);
-    transition:background .3s ease, color .3s ease;
-  }
-  .enfee__btn:hover{background:var(--ink); color:#fff;}
-  .enfee__card--feature .enfee__btn{background:var(--btn); color:#fff; box-shadow:none;}
-  .enfee__card--feature .enfee__btn:hover{background:#9e4a28;}
-
-  .enfee__notes{margin-top:clamp(22px,2.4vw,30px); display:grid; gap:12px;}
-  .enfee__opt{
-    display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px;
-    padding:16px 22px; border-radius:12px; background:var(--panel);
-    font-size:13.5px; letter-spacing:.03em; line-height:1.8;
-  }
-  .enfee__opt b{font-weight:500;}
-  .enfee__opt .price{font-family:var(--serif); color:var(--btn); font-size:15px;}
-  .enfee__fine{margin:0; font-size:12px; color:var(--muted); letter-spacing:.04em; line-height:1.9;}
-
-  @media (max-width:860px){
-    .enfee__grid{grid-template-columns:1fr; max-width:460px; margin-inline:auto;}
-  }
-  </style>
-
-  <div class="enfee__wrap">
-    <div class="enfee__head">
-      <p class="enfee__eyebrow">Price</p>
-      <h2 class="enfee__ttl" id="enfee-title">料金プラン</h2>
-      <p class="enfee__lead">施設の規模に合わせて、3つのプランからお選びいただけます。</p>
-    </div>
-
-    <div class="enfee__grid">
-      <!-- ライト -->
-      <div class="enfee__card">
-        <p class="enfee__plan">Light</p>
-        <p class="enfee__name">ライト</p>
-        <p class="enfee__price">19,800<small>円（税込）</small></p>
-        <p class="enfee__for"><b>こんな施設に</b>マンションの一室・レンタルスペース・1室のみの宿</p>
-        <ul class="enfee__spec">
-          <li><span class="k">撮影時間</span><span class="v">約1時間</span></li>
-          <li><span class="k">納品点数</span><span class="v">写真 15カット〜</span></li>
-          <li><span class="k">映像</span><span class="v">なし（オプションで追加可）</span></li>
-          <li><span class="k">範囲</span><span class="v">1室＋水まわりなど共用部1か所まで</span></li>
-        </ul>
-        <a class="enfee__btn" href="/contact">このプランで相談する</a>
-      </div>
-
-      <!-- スタンダード -->
-      <div class="enfee__card enfee__card--feature">
-        <span class="enfee__tag">おすすめ</span>
-        <p class="enfee__plan">Standard</p>
-        <p class="enfee__name">スタンダード</p>
-        <p class="enfee__price">29,800<small>円（税込）</small></p>
-        <p class="enfee__for"><b>こんな施設に</b>2部屋規模の宿・ゲストハウス・小規模な民泊</p>
-        <ul class="enfee__spec">
-          <li><span class="k">撮影時間</span><span class="v">約2時間</span></li>
-          <li><span class="k">納品点数</span><span class="v">写真 30カット〜</span></li>
-          <li><span class="k">映像</span><span class="v">なし（オプションで追加可）</span></li>
-          <li><span class="k">範囲</span><span class="v">居室2部屋＋水まわり・共用部</span></li>
-        </ul>
-        <a class="enfee__btn" href="/contact">このプランで相談する</a>
-      </div>
-
-      <!-- フル -->
-      <div class="enfee__card">
-        <p class="enfee__plan">Full</p>
-        <p class="enfee__name">フル</p>
-        <p class="enfee__price">39,800<small>円（税込）</small></p>
-        <p class="enfee__for"><b>こんな施設に</b>一軒家貸し・全館・複数室のある宿</p>
-        <ul class="enfee__spec">
-          <li><span class="k">撮影時間</span><span class="v">約4時間</span></li>
-          <li><span class="k">納品点数</span><span class="v">写真 50カット〜</span></li>
-          <li><span class="k">映像</span><span class="v">Instagram用ショート動画 1本込み</span></li>
-          <li><span class="k">範囲</span><span class="v">全室＋水まわり・共用部・外観まで</span></li>
-        </ul>
-        <a class="enfee__btn" href="/contact">このプランで相談する</a>
-      </div>
-    </div>
-
-    <div class="enfee__notes">
-      <div class="enfee__opt">
-        <b>オプション｜Instagram用ショート動画</b>
-        <span class="price">＋8,000円（税込）</span>
-        <span>ライト・スタンダードに追加できます（フルは1本込み）。</span>
-      </div>
-      <p class="enfee__fine">※ 表示は税込価格です。交通費は別途（実費）。／ 納品はご撮影から7日以内。／ 部屋数・撮影範囲が上記を超える場合は、事前にお見積もりします。</p>
-    </div>
-  </div>
-</section>
     <!-- =========================================================
          2-1. 写真撮影実績（京粋庵 伏見桃山）
          ・正式な商業撮影実績。施設ごとに <article class="ph-works__item"> を
@@ -385,48 +247,142 @@
     </section>
 
     <!-- =========================================================
-         2-2. 宿泊施設の映像制作実績（JUU arts & stay）
-         ・写真は映像「Where Time Stays」から切り出したカット
-         ・img/photo-juu-main.jpg（4:5）/ photo-juu-1〜3.jpg（3:4）
-         ・文言は既存サイト（トップ・Webページ）の表記に合わせています
+         2-2. 実績｜JUU arts & stay（写真・映像・3Dフロアガイド・OTA運用支援）
+         ・3Dフロアガイドの画像は img/juu-3d-floorguide.jpg を用意して差し替え
+         ・朝/夜の映像リンク（Instagram）は href を差し替え可
          ========================================================= -->
-    <section class="ph-sec ph-case" id="case" aria-labelledby="case-title">
-      <div class="ph-wrap">
-        <div class="ph-head">
-          <div>
-            <p class="ph-label">宿泊施設の映像制作実績</p>
-            <h2 class="ph-h2" id="case-title">JUU arts &amp; stay</h2>
-          </div>
-          <p class="ph-head__desc">大阪・此花区の宿。<br>映像から切り出したカットを掲載しています。</p>
-        </div>
+    <section class="enwork" id="case" aria-labelledby="enwork-title">
+      <style>
+      .enwork{
+        --ink:#252421; --muted:#6b675f; --bg:#f7f5f0; --line:#e3dccf; --btn:#b4552f;
+        --serif:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+        --sans:"Zen Kaku Gothic New",system-ui,sans-serif; --lt:"Jost",system-ui,sans-serif;
+        background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.85;
+        padding:clamp(56px,7vw,96px) clamp(20px,4vw,56px);
+      }
+      .enwork *{box-sizing:border-box;}
+      .enwork__wrap{width:min(100%,1000px); margin-inline:auto;}
+      .enwork__head{max-width:760px; margin-bottom:clamp(26px,3vw,40px);}
+      .enwork__eye{margin:0; font-family:var(--lt); font-size:11.5px; letter-spacing:.26em; text-transform:uppercase; color:var(--muted);}
+      .enwork__ttl{margin:12px 0 0; font-family:var(--serif); font-weight:500; font-size:clamp(26px,3vw,38px); letter-spacing:.06em; line-height:1.4;}
+      .enwork__lead{margin:16px 0 0; font-size:14.5px; color:var(--muted); letter-spacing:.03em; line-height:1.95;}
+      .enwork__fig{margin:0;}
+      .enwork__fig img{width:100%; height:auto; display:block; aspect-ratio:16/10; object-fit:cover; background:#ece7dd; border-radius:4px;}
+      .enwork__cap{margin:16px 0 0; font-size:12.5px; color:var(--muted); letter-spacing:.03em; line-height:1.9;}
+      .enwork__cta{margin-top:clamp(22px,2.6vw,30px); display:flex; flex-wrap:wrap; gap:12px;}
+      .enwork__btn{display:inline-flex; align-items:center; gap:12px; min-height:50px; padding:13px 26px; border-radius:999px; font-size:14px; font-weight:500; letter-spacing:.08em; text-decoration:none; transition:background .3s,color .3s;}
+      .enwork__btn span.ar{transition:transform .3s;}
+      .enwork__btn:hover span.ar{transform:translateX(3px);}
+      .enwork__btn--main{background:var(--btn); color:#fff;}
+      .enwork__btn--main:hover{background:#9e4a28;}
+      .enwork__btn--ghost{background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1px var(--line);}
+      .enwork__btn--ghost:hover{background:var(--ink); color:#fff;}
+      .enwork__vh{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+      </style>
 
-        <div class="ph-case__card">
-          <figure class="ph-case__main">
-            <img src="img/photo-juu-main.jpg" width="1080" height="1350" loading="lazy" decoding="async"
-                 alt="ブラインド越しの光がやわらかく入る客室。ベッドの上に丸めたタオルが置かれている">
-          </figure>
+      <div class="enwork__wrap">
+        <header class="enwork__head">
+          <p class="enwork__eye">Works</p>
+          <h2 class="enwork__ttl" id="enwork-title">JUU arts &amp; stay</h2>
+          <p class="enwork__lead">大阪・此花区の一棟貸しの宿。写真・映像・3Dフロアガイドの制作と、OTA運用支援を担当しました。Webページ上で空間を立体的に確認できる3Dフロアガイドまで、一貫して手がけています。</p>
+        </header>
 
-          <div class="ph-case__body">
-            <p class="ph-case__meta">Movie ・ 民泊</p>
-            <h3 class="ph-case__ttl">Where Time Stays</h3>
-            <p class="ph-case__desc">宿の時間を切り取った、シネマティックな映像です。<br>朝と夜、2つの時間帯で制作しました。</p>
+        <figure class="enwork__fig">
+          <img src="img/juu-3d-floorguide.jpg" width="1600" height="1000" loading="lazy" decoding="async"
+               alt="JUU arts & stay 3Dフロアガイド">
+          <figcaption class="enwork__cap">JUU arts &amp; stay（大阪・此花区）／担当：写真・映像・3Dフロアガイド・OTA運用支援</figcaption>
+        </figure>
 
-            <!-- 朝・夜の映像（Instagram）。URLを変えるときは href を差し替え -->
-            <div class="ph-case__links">
-              <a class="ph-btn" href="https://www.instagram.com/reel/DYZbCiRS4nU/" target="_blank" rel="noopener">朝の映像を見る<svg class="ph-ico" aria-hidden="true"><use href="#i-arrow"/></svg><span class="ph-vh">（Instagram・新しいタブで開きます）</span></a>
-              <a class="ph-btn ph-btn--ghost" href="https://www.instagram.com/reel/DYMzxVqyRaS/" target="_blank" rel="noopener">夜の映像を見る<svg class="ph-ico" aria-hidden="true"><use href="#i-arrow"/></svg><span class="ph-vh">（Instagram・新しいタブで開きます）</span></a>
-            </div>
-            <p class="ph-small"><a class="ph-link" href="/works/juu/">この宿のWebサイト制作の事例を見る</a></p>
-
-            <ul class="ph-case__stills">
-              <li><img src="img/photo-juu-1.jpg" width="720" height="960" loading="lazy" decoding="async" alt="木の棚に並ぶガラスのコップと、手前の玉ボケ"></li>
-              <li><img src="img/photo-juu-2.jpg" width="720" height="960" loading="lazy" decoding="async" alt="ベッドの脇に取り付けられた、金属のカゴ付きランプ"></li>
-              <li><img src="img/photo-juu-3.jpg" width="720" height="960" loading="lazy" decoding="async" alt="西日が差す木の棚に、小さな器が間隔をあけて並んでいる"></li>
-            </ul>
-          </div>
+        <div class="enwork__cta">
+          <a class="enwork__btn enwork__btn--main" href="https://hello-en.com/works/juu/?lang=ja">実際のサイトを見る <span class="ar" aria-hidden="true">→</span></a>
+          <a class="enwork__btn enwork__btn--ghost" href="https://www.instagram.com/reel/DYZbCiRS4nU/" target="_blank" rel="noopener">朝の映像を見る <span class="ar" aria-hidden="true">→</span><span class="enwork__vh">（Instagram・新しいタブで開きます）</span></a>
+          <a class="enwork__btn enwork__btn--ghost" href="https://www.instagram.com/reel/DYMzxVqyRaS/" target="_blank" rel="noopener">夜の映像を見る <span class="ar" aria-hidden="true">→</span><span class="enwork__vh">（Instagram・新しいタブで開きます）</span></a>
         </div>
       </div>
     </section>
+
+
+<!-- =========================================================
+     B. サービス紹介｜3D MAP作成 ／ ドローン空撮
+        ・この <section> ごと貼り付けできます（CSS内包）
+     ========================================================= -->
+<section class="ensvc" aria-labelledby="ensvc-title">
+  <style>
+  .ensvc{
+    --ink:#252421; --muted:#6b675f; --bg:#f3efe7; --card:#fbfaf7;
+    --line:#e3dccf; --accent:#c9653d; --btn:#b4552f; --panel:#efe9df;
+    --serif:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+    --sans:"Zen Kaku Gothic New",system-ui,sans-serif; --lt:"Jost",system-ui,sans-serif;
+    background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.85;
+    padding:clamp(56px,7vw,96px) clamp(20px,4vw,56px);
+  }
+  .ensvc *{box-sizing:border-box;}
+  .ensvc__wrap{width:min(100%,1100px); margin-inline:auto;}
+  .ensvc__head{text-align:center; margin-bottom:clamp(30px,4vw,48px);}
+  .ensvc__eye{margin:0; font-family:var(--lt); font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:var(--muted);}
+  .ensvc__ttl{margin:14px 0 0; font-family:var(--serif); font-weight:500; font-size:clamp(26px,3vw,36px); letter-spacing:.06em;}
+  .ensvc__grid{display:grid; grid-template-columns:1fr 1fr; gap:clamp(16px,2vw,26px); align-items:stretch;}
+  .ensvc__card{display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:clamp(26px,2.6vw,38px) clamp(24px,2.2vw,34px);}
+  .ensvc__plan{margin:0; font-family:var(--lt); font-size:11.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted);}
+  .ensvc__name{margin:6px 0 0; font-family:var(--serif); font-weight:500; font-size:clamp(21px,2vw,26px); letter-spacing:.06em;}
+  .ensvc__catch{margin:16px 0 0; font-family:var(--serif); font-size:clamp(17px,1.6vw,20px); letter-spacing:.06em; color:var(--ink); line-height:1.7;}
+  .ensvc__desc{margin:14px 0 0; font-size:14px; color:var(--muted); letter-spacing:.03em; line-height:1.95;}
+  .ensvc__tags{list-style:none; margin:18px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:8px;}
+  .ensvc__tags li{font-size:12.5px; letter-spacing:.06em; color:var(--ink); padding:5px 14px; border-radius:999px; background:var(--panel);}
+  .ensvc__meta{margin:18px 0 0; display:grid; gap:9px;}
+  .ensvc__meta div{display:flex; gap:12px; font-size:13px; line-height:1.7;}
+  .ensvc__meta .k{flex:none; width:4em; color:var(--muted); font-size:12px;}
+  .ensvc__meta .v{color:var(--ink); letter-spacing:.02em;}
+  .ensvc__note{margin:16px 0 0; font-size:12px; color:var(--muted); letter-spacing:.03em; line-height:1.85; padding-top:14px; border-top:1px solid var(--line);}
+  .ensvc__cta{margin-top:auto; padding-top:22px;}
+  .ensvc__link{display:inline-flex; align-items:center; gap:8px; font-size:13.5px; letter-spacing:.06em; color:var(--ink); text-decoration:none; border-bottom:1px solid var(--accent); padding-bottom:3px;}
+  .ensvc__link span{transition:transform .3s;}
+  .ensvc__link:hover{color:var(--btn);}
+  .ensvc__link:hover span{transform:translateX(3px);}
+  @media (max-width:800px){ .ensvc__grid{grid-template-columns:1fr; max-width:460px; margin-inline:auto;} }
+  </style>
+
+  <div class="ensvc__wrap">
+    <div class="ensvc__head">
+      <p class="ensvc__eye">Services</p>
+      <h2 class="ensvc__ttl" id="ensvc-title">撮影のその先の、伝え方まで。</h2>
+    </div>
+
+    <div class="ensvc__grid">
+      <!-- 3D MAP作成 -->
+      <div class="ensvc__card">
+        <p class="ensvc__plan">3D Map</p>
+        <h3 class="ensvc__name">3D MAP作成（3Dフロアガイド）</h3>
+        <p class="ensvc__catch">泊まる前に、空間を旅する。</p>
+        <p class="ensvc__desc">Webページに埋め込める3D MAPです。予約の前に、間取りや部屋どうしのつながりを立体的に確認できます。写真だけでは伝わりにくい「空間の広がり」を届けます。</p>
+        <ul class="ensvc__tags">
+          <li>360°回転</li>
+          <li>フロア切り替え</li>
+          <li>ウォークスルー</li>
+        </ul>
+        <div class="ensvc__meta">
+          <div><span class="k">対象</span><span class="v">宿泊施設・レンタルスタジオ・貸切スペース など</span></div>
+        </div>
+        <div class="ensvc__cta">
+          <a class="ensvc__link" href="https://hello-en.com/works/juu/?lang=ja">JUUの3Dフロアガイドを見る <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <!-- ドローン空撮 -->
+      <div class="ensvc__card">
+        <p class="ensvc__plan">Drone</p>
+        <h3 class="ensvc__name">ドローン空撮</h3>
+        <p class="ensvc__catch">建物と、まわりの風景ごと。</p>
+        <p class="ensvc__desc">DJI Mini 3による空撮に対応しています。航空法に基づく包括的な飛行許可・承認を取得済みです（2026年11月16日〜2027年11月15日）。施設の外観や立地の魅力を、上空からの視点で伝えます。</p>
+        <div class="ensvc__meta">
+          <div><span class="k">機体</span><span class="v">DJI Mini 3</span></div>
+          <div><span class="k">許可</span><span class="v">航空法に基づく包括許可・承認取得済み</span></div>
+        </div>
+        <p class="ensvc__note">※ 飛行の可否は、飛行条件・場所により異なります。事前のご相談のうえ、安全を確保できる場所に限って実施します。すべての場所で飛行できるわけではありません。</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 
     <!-- =========================================================
@@ -512,6 +468,132 @@
     </section>
 
 
+
+
+<!-- =========================================================
+     C. 料金プラン（3プラン＋オプション）／ hello-en.com
+        ・既存の料金セクション（id="plan"）と置き換えてください
+     ========================================================= -->
+<section class="enfee" id="plan" aria-labelledby="enfee-title">
+  <style>
+  .enfee{
+    --ink:#252421; --muted:#6b675f; --bg:#f7f5f0; --card:#fbfaf7;
+    --line:#e3dccf; --accent:#c9653d; --btn:#b4552f; --panel:#efe9df;
+    --serif:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+    --sans:"Zen Kaku Gothic New",system-ui,sans-serif; --lt:"Jost",system-ui,sans-serif;
+    background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.85;
+    padding:clamp(56px,7vw,96px) clamp(20px,4vw,56px);
+  }
+  .enfee *{box-sizing:border-box;}
+  .enfee__wrap{width:min(100%,1100px); margin-inline:auto;}
+  .enfee__head{text-align:center; margin-bottom:clamp(32px,4vw,52px);}
+  .enfee__eyebrow{font-family:var(--lt); font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:var(--muted);}
+  .enfee__ttl{margin:14px 0 0; font-family:var(--serif); font-weight:500; font-size:clamp(26px,3vw,36px); letter-spacing:.06em; line-height:1.4;}
+  .enfee__lead{margin:14px 0 0; font-size:14px; color:var(--muted); letter-spacing:.04em;}
+  .enfee__grid{display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(14px,1.6vw,22px); align-items:stretch;}
+  .enfee__card{display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:clamp(24px,2.4vw,34px) clamp(22px,2vw,30px);}
+  .enfee__card--feature{border-color:var(--accent);}
+  .enfee__tag{align-self:flex-start; margin-bottom:14px; padding:3px 13px; border-radius:999px; background:rgba(201,101,61,.1); color:var(--btn); font-size:11px; letter-spacing:.14em; line-height:1.7;}
+  .enfee__plan{margin:0; font-family:var(--lt); font-size:11.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted);}
+  .enfee__name{margin:6px 0 0; font-family:var(--serif); font-weight:500; font-size:clamp(19px,1.7vw,22px); letter-spacing:.06em;}
+  .enfee__price{margin:14px 0 0; padding-bottom:16px; border-bottom:1px solid var(--line); font-family:var(--serif); font-weight:500; font-size:clamp(32px,3.4vw,42px); letter-spacing:.01em; line-height:1.2;}
+  .enfee__price small{font-size:.38em; color:var(--muted); letter-spacing:.06em; margin-left:.3em;}
+  .enfee__for{margin:16px 0 0; font-size:13px; color:var(--muted); line-height:1.9;}
+  .enfee__for b{display:block; color:var(--ink); font-weight:500; font-size:13px; letter-spacing:.08em; margin-bottom:3px;}
+  .enfee__spec{list-style:none; margin:18px 0 0; padding:0; display:grid; gap:11px; flex:1;}
+  .enfee__spec li{display:flex; gap:12px; font-size:13.5px; letter-spacing:.03em; line-height:1.7;}
+  .enfee__spec .k{flex:none; width:4.5em; color:var(--muted); font-size:12.5px;}
+  .enfee__spec .v{color:var(--ink);}
+  .enfee__btn{display:inline-flex; align-items:center; justify-content:center; margin-top:22px; min-height:48px; padding:12px 22px; border-radius:999px; font-size:14px; font-weight:500; letter-spacing:.08em; text-decoration:none; background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); transition:background .3s ease, color .3s ease;}
+  .enfee__btn:hover{background:var(--ink); color:#fff;}
+  .enfee__card--feature .enfee__btn{background:var(--btn); color:#fff; box-shadow:none;}
+  .enfee__card--feature .enfee__btn:hover{background:#9e4a28;}
+  .enfee__notes{margin-top:clamp(24px,2.6vw,34px);}
+  .enfee__opt-ttl{margin:0 0 12px; font-family:var(--lt); font-size:12px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted);}
+  .enfee__opts{list-style:none; margin:0; padding:0; border-top:1px solid var(--line);}
+  .enfee__opts li{display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; gap:4px 18px; padding:14px 2px; border-bottom:1px solid var(--line);}
+  .enfee__opts .o-k{font-size:14px; letter-spacing:.04em; color:var(--ink);}
+  .enfee__opts .o-v{font-family:var(--serif); font-size:16px; color:var(--btn); white-space:nowrap;}
+  .enfee__opts .o-n{grid-column:1 / -1; font-size:12px; color:var(--muted); letter-spacing:.03em; line-height:1.7;}
+  .enfee__fine{margin:16px 0 0; font-size:12px; color:var(--muted); letter-spacing:.04em; line-height:1.9;}
+  @media (max-width:860px){ .enfee__grid{grid-template-columns:1fr; max-width:460px; margin-inline:auto;} }
+  </style>
+
+  <div class="enfee__wrap">
+    <div class="enfee__head">
+      <p class="enfee__eyebrow">Price</p>
+      <h2 class="enfee__ttl" id="enfee-title">料金プラン</h2>
+      <p class="enfee__lead">施設の規模に合わせて、3つのプランからお選びいただけます。</p>
+    </div>
+
+    <div class="enfee__grid">
+      <div class="enfee__card">
+        <p class="enfee__plan">Light</p>
+        <p class="enfee__name">ライト</p>
+        <p class="enfee__price">19,800<small>円（税込）</small></p>
+        <p class="enfee__for"><b>こんな施設に</b>マンションの一室・レンタルスペース・1室のみの宿</p>
+        <ul class="enfee__spec">
+          <li><span class="k">撮影時間</span><span class="v">約1時間</span></li>
+          <li><span class="k">納品点数</span><span class="v">写真 15カット〜</span></li>
+          <li><span class="k">映像</span><span class="v">なし（オプションで追加可）</span></li>
+          <li><span class="k">範囲</span><span class="v">1室＋水まわりなど共用部1か所まで</span></li>
+        </ul>
+        <a class="enfee__btn" href="/contact">このプランで相談する</a>
+      </div>
+
+      <div class="enfee__card enfee__card--feature">
+        <span class="enfee__tag">おすすめ</span>
+        <p class="enfee__plan">Standard</p>
+        <p class="enfee__name">スタンダード</p>
+        <p class="enfee__price">29,800<small>円（税込）</small></p>
+        <p class="enfee__for"><b>こんな施設に</b>2部屋規模の宿・ゲストハウス・小規模な民泊</p>
+        <ul class="enfee__spec">
+          <li><span class="k">撮影時間</span><span class="v">約2時間</span></li>
+          <li><span class="k">納品点数</span><span class="v">写真 30カット〜</span></li>
+          <li><span class="k">映像</span><span class="v">なし（オプションで追加可）</span></li>
+          <li><span class="k">範囲</span><span class="v">居室2部屋＋水まわり・共用部</span></li>
+        </ul>
+        <a class="enfee__btn" href="/contact">このプランで相談する</a>
+      </div>
+
+      <div class="enfee__card">
+        <p class="enfee__plan">Full</p>
+        <p class="enfee__name">フル</p>
+        <p class="enfee__price">39,800<small>円（税込）</small></p>
+        <p class="enfee__for"><b>こんな施設に</b>一軒家貸し・全館・複数室のある宿</p>
+        <ul class="enfee__spec">
+          <li><span class="k">撮影時間</span><span class="v">約4時間</span></li>
+          <li><span class="k">納品点数</span><span class="v">写真 50カット〜</span></li>
+          <li><span class="k">映像</span><span class="v">Instagram用ショート動画 1本込み</span></li>
+          <li><span class="k">範囲</span><span class="v">全室＋水まわり・共用部・外観まで</span></li>
+        </ul>
+        <a class="enfee__btn" href="/contact">このプランで相談する</a>
+      </div>
+    </div>
+
+    <div class="enfee__notes">
+      <p class="enfee__opt-ttl">Option ・ オプション</p>
+      <ul class="enfee__opts">
+        <li>
+          <span class="o-k">Instagram用ショート動画</span>
+          <span class="o-v">＋8,000円（税込）</span>
+          <span class="o-n">ライト・スタンダードに追加できます（フルは1本込み）。</span>
+        </li>
+        <li>
+          <span class="o-k">3D MAP作成（3Dフロアガイド）</span>
+          <span class="o-v">＋29,800円〜（税込）</span>
+          <span class="o-n">Webページに埋め込める3D MAP。部屋数・規模に応じてお見積もりします。</span>
+        </li>
+        <li>
+          <span class="o-k">ドローン空撮</span>
+          <span class="o-v">＋12,800円〜（税込）</span>
+          <span class="o-n">飛行条件・場所により要相談。安全を確保できる場所に限ります。</span>
+        </li>
+      </ul>
+      <p class="enfee__fine">※ 表示は税込価格です。交通費は別途（実費）。／ 納品はご撮影から7日以内。／ 部屋数・撮影範囲が上記を超える場合は、事前にお見積もりします。</p>
+    </div>
+  </div>
+</section>
 
 
     <!-- =========================================================
