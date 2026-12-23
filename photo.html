@@ -175,38 +175,144 @@
     </section>
 
 
-    <!-- =========================================================
-         2. 基本情報（★仮設定）
-         ========================================================= -->
-    <section class="ph-facts" aria-label="撮影プランの目安">
-      <div class="ph-wrap ph-facts__inner">
-        <ul class="ph-facts__list">
-          <li>
-            <svg class="ph-ico ph-facts__ico" aria-hidden="true"><use href="#i-camera"/></svg>
-            <div>
-              <span class="ph-facts__k">写真撮影</span>
-              <span class="ph-facts__v">29,800<small>円〜（税込）</small></span>
-            </div>
-          </li>
-          <li>
-            <svg class="ph-ico ph-facts__ico" aria-hidden="true"><use href="#i-image"/></svg>
-            <div>
-              <span class="ph-facts__k">納品枚数</span>
-              <span class="ph-facts__v">30<small>カット〜</small></span><!-- ★仮設定：枚数 -->
-            </div>
-          </li>
-          <li>
-            <svg class="ph-ico ph-facts__ico" aria-hidden="true"><use href="#i-clock"/></svg>
-            <div>
-              <span class="ph-facts__k">納期</span>
-              <span class="ph-facts__v">7<small>日以内に納品</small></span><!-- ★仮設定：納期 -->
-            </div>
-          </li>
-        </ul>
-        <p class="ph-facts__note">交通費別途</p>
-      </div>
-    </section>
+<!-- =========================================================
+     料金プラン（3プラン＋オプション）／ hello-en.com
+     ・この <section> ごと貼り付け／差し替えできます（CSSは内包）
+     ・既存の「料金・プラン」セクション（id="plan"）と置き換えてください
+     ========================================================= -->
+<section class="enfee" id="plan" aria-labelledby="enfee-title">
+  <style>
+  .enfee{
+    --ink:#252421; --muted:#6b675f; --bg:#f7f5f0; --card:#fbfaf7;
+    --line:#e3dccf; --accent:#c9653d; --btn:#b4552f; --panel:#efe9df;
+    --serif:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+    --sans:"Zen Kaku Gothic New",system-ui,sans-serif;
+    --lt:"Jost",system-ui,sans-serif;
+    background:var(--bg); color:var(--ink);
+    font-family:var(--sans); line-height:1.85;
+    padding:clamp(56px,7vw,96px) clamp(20px,4vw,56px);
+  }
+  .enfee *{box-sizing:border-box;}
+  .enfee__wrap{width:min(100%,1100px); margin-inline:auto;}
+  .enfee__head{text-align:center; margin-bottom:clamp(32px,4vw,52px);}
+  .enfee__eyebrow{font-family:var(--lt); font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:var(--muted);}
+  .enfee__ttl{margin:14px 0 0; font-family:var(--serif); font-weight:500; font-size:clamp(26px,3vw,36px); letter-spacing:.06em; line-height:1.4;}
+  .enfee__lead{margin:14px 0 0; font-size:14px; color:var(--muted); letter-spacing:.04em;}
 
+  .enfee__grid{display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(14px,1.6vw,22px); align-items:stretch;}
+  .enfee__card{
+    display:flex; flex-direction:column;
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:clamp(24px,2.4vw,34px) clamp(22px,2vw,30px);
+  }
+  .enfee__card--feature{border-color:var(--accent);}
+  .enfee__tag{
+    align-self:flex-start; margin-bottom:14px; padding:3px 13px; border-radius:999px;
+    background:rgba(201,101,61,.1); color:var(--btn);
+    font-size:11px; letter-spacing:.14em; line-height:1.7;
+  }
+  .enfee__plan{margin:0; font-family:var(--lt); font-size:11.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted);}
+  .enfee__name{margin:6px 0 0; font-family:var(--serif); font-weight:500; font-size:clamp(19px,1.7vw,22px); letter-spacing:.06em;}
+  .enfee__price{margin:14px 0 0; padding-bottom:16px; border-bottom:1px solid var(--line);
+    font-family:var(--serif); font-weight:500; font-size:clamp(32px,3.4vw,42px); letter-spacing:.01em; line-height:1.2;}
+  .enfee__price small{font-size:.38em; color:var(--muted); letter-spacing:.06em; margin-left:.3em;}
+  .enfee__for{margin:16px 0 0; font-size:13px; color:var(--muted); line-height:1.9;}
+  .enfee__for b{display:block; color:var(--ink); font-weight:500; font-size:13px; letter-spacing:.08em; margin-bottom:3px;}
+  .enfee__spec{list-style:none; margin:18px 0 0; padding:0; display:grid; gap:11px; flex:1;}
+  .enfee__spec li{display:flex; gap:12px; font-size:13.5px; letter-spacing:.03em; line-height:1.7;}
+  .enfee__spec .k{flex:none; width:4.5em; color:var(--muted); font-size:12.5px;}
+  .enfee__spec .v{color:var(--ink);}
+  .enfee__btn{
+    display:inline-flex; align-items:center; justify-content:center;
+    margin-top:22px; min-height:48px; padding:12px 22px; border-radius:999px;
+    font-size:14px; font-weight:500; letter-spacing:.08em; text-decoration:none;
+    background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink);
+    transition:background .3s ease, color .3s ease;
+  }
+  .enfee__btn:hover{background:var(--ink); color:#fff;}
+  .enfee__card--feature .enfee__btn{background:var(--btn); color:#fff; box-shadow:none;}
+  .enfee__card--feature .enfee__btn:hover{background:#9e4a28;}
+
+  .enfee__notes{margin-top:clamp(22px,2.4vw,30px); display:grid; gap:12px;}
+  .enfee__opt{
+    display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px;
+    padding:16px 22px; border-radius:12px; background:var(--panel);
+    font-size:13.5px; letter-spacing:.03em; line-height:1.8;
+  }
+  .enfee__opt b{font-weight:500;}
+  .enfee__opt .price{font-family:var(--serif); color:var(--btn); font-size:15px;}
+  .enfee__fine{margin:0; font-size:12px; color:var(--muted); letter-spacing:.04em; line-height:1.9;}
+
+  @media (max-width:860px){
+    .enfee__grid{grid-template-columns:1fr; max-width:460px; margin-inline:auto;}
+  }
+  </style>
+
+  <div class="enfee__wrap">
+    <div class="enfee__head">
+      <p class="enfee__eyebrow">Price</p>
+      <h2 class="enfee__ttl" id="enfee-title">料金プラン</h2>
+      <p class="enfee__lead">施設の規模に合わせて、3つのプランからお選びいただけます。</p>
+    </div>
+
+    <div class="enfee__grid">
+      <!-- ライト -->
+      <div class="enfee__card">
+        <p class="enfee__plan">Light</p>
+        <p class="enfee__name">ライト</p>
+        <p class="enfee__price">19,800<small>円（税込）</small></p>
+        <p class="enfee__for"><b>こんな施設に</b>マンションの一室・レンタルスペース・1室のみの宿</p>
+        <ul class="enfee__spec">
+          <li><span class="k">撮影時間</span><span class="v">約1時間</span></li>
+          <li><span class="k">納品点数</span><span class="v">写真 15カット〜</span></li>
+          <li><span class="k">映像</span><span class="v">なし（オプションで追加可）</span></li>
+          <li><span class="k">範囲</span><span class="v">1室＋水まわりなど共用部1か所まで</span></li>
+        </ul>
+        <a class="enfee__btn" href="/contact">このプランで相談する</a>
+      </div>
+
+      <!-- スタンダード -->
+      <div class="enfee__card enfee__card--feature">
+        <span class="enfee__tag">おすすめ</span>
+        <p class="enfee__plan">Standard</p>
+        <p class="enfee__name">スタンダード</p>
+        <p class="enfee__price">29,800<small>円（税込）</small></p>
+        <p class="enfee__for"><b>こんな施設に</b>2部屋規模の宿・ゲストハウス・小規模な民泊</p>
+        <ul class="enfee__spec">
+          <li><span class="k">撮影時間</span><span class="v">約2時間</span></li>
+          <li><span class="k">納品点数</span><span class="v">写真 30カット〜</span></li>
+          <li><span class="k">映像</span><span class="v">なし（オプションで追加可）</span></li>
+          <li><span class="k">範囲</span><span class="v">居室2部屋＋水まわり・共用部</span></li>
+        </ul>
+        <a class="enfee__btn" href="/contact">このプランで相談する</a>
+      </div>
+
+      <!-- フル -->
+      <div class="enfee__card">
+        <p class="enfee__plan">Full</p>
+        <p class="enfee__name">フル</p>
+        <p class="enfee__price">39,800<small>円（税込）</small></p>
+        <p class="enfee__for"><b>こんな施設に</b>一軒家貸し・全館・複数室のある宿</p>
+        <ul class="enfee__spec">
+          <li><span class="k">撮影時間</span><span class="v">約4時間</span></li>
+          <li><span class="k">納品点数</span><span class="v">写真 50カット〜</span></li>
+          <li><span class="k">映像</span><span class="v">Instagram用ショート動画 1本込み</span></li>
+          <li><span class="k">範囲</span><span class="v">全室＋水まわり・共用部・外観まで</span></li>
+        </ul>
+        <a class="enfee__btn" href="/contact">このプランで相談する</a>
+      </div>
+    </div>
+
+    <div class="enfee__notes">
+      <div class="enfee__opt">
+        <b>オプション｜Instagram用ショート動画</b>
+        <span class="price">＋8,000円（税込）</span>
+        <span>ライト・スタンダードに追加できます（フルは1本込み）。</span>
+      </div>
+      <p class="enfee__fine">※ 表示は税込価格です。交通費は別途（実費）。／ 納品はご撮影から7日以内。／ 部屋数・撮影範囲が上記を超える場合は、事前にお見積もりします。</p>
+    </div>
+  </div>
+</section>
     <!-- =========================================================
          2-1. 写真撮影実績（京粋庵 伏見桃山）
          ・正式な商業撮影実績。施設ごとに <article class="ph-works__item"> を
@@ -406,35 +512,6 @@
     </section>
 
 
-    <!-- =========================================================
-         4. 料金・プラン（★仮設定）
-         ========================================================= -->
-    <section class="ph-sec ph-plan" id="plan" aria-labelledby="plan-title">
-      <div class="ph-wrap">
-        <div class="ph-plan__card">
-          <div class="ph-plan__main">
-            <h2 class="ph-plan__name" id="plan-title">宿泊施設<br>写真撮影プラン</h2>
-            <p class="ph-plan__price">29,800<small>円〜（税込）</small></p>
-            <p class="ph-plan__note">交通費別途</p>
-          </div>
-
-          <div class="ph-plan__body">
-            <h3 class="ph-plan__sub">プランに含まれる内容</h3>
-            <ul class="ph-check">
-              <li><svg class="ph-ico" aria-hidden="true"><use href="#i-check"/></svg>撮影 2〜8時間</li>
-              <li><svg class="ph-ico" aria-hidden="true"><use href="#i-check"/></svg>納品30カット〜</li><!-- ★仮設定：枚数 -->
-              <li><svg class="ph-ico" aria-hidden="true"><use href="#i-check"/></svg>明るさ・色味補正</li>
-              <li><svg class="ph-ico" aria-hidden="true"><use href="#i-check"/></svg>Web・予約サイト・SNSで利用</li>
-            </ul>
-          </div>
-
-          <div class="ph-plan__cta">
-            <a class="ph-btn" href="/contact">日程・見積もりを相談する<svg class="ph-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
-        </div>
-        <p class="ph-small">※正式な内容は、お見積もりの際にご案内します。</p>
-      </div>
-    </section>
 
 
     <!-- =========================================================
